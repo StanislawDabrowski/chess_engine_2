@@ -16,6 +16,12 @@ StaticEval::StaticEval(Board* board, MoveGenerator* mg)
 
 bool StaticEval::set_evaluated_positions_output_file(const std::string& filename)
 {
+	if (filename.empty())
+	{
+		evaluated_positions_output_file.close();
+		evaluated_positions_output_file.clear();
+		return true;
+	}
 	if (evaluated_positions_output_file.is_open())
 	{
 		evaluated_positions_output_file.close();

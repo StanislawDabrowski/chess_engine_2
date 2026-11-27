@@ -248,7 +248,7 @@ void go_command_function(std::vector<std::string> args)
 		uint64_t wtime = -1, btime = -1, winc = -1, binc = -1;
 		int32_t movestogo = -1;
 		uint64_t movetime = -1;
-		bool save_statically_evaluated_positions_to_file = false;
+		bool save_statically_evaluated_positions_to_file = engine_for_go_command.se.evaluated_positions_output_file.is_open();//if "" is passed as the filename the stream is closed so .is_open indicates whether file was given
 		for (int i = 0;i<args.size();++i)
 		{
 			if (args[i] == "depth")
@@ -402,11 +402,6 @@ void go_command_function(std::vector<std::string> args)
 					return;
 				}
 			}
-			else if (args[i] == "save_statically_evaluated_positions_to_file")
-			{
-				save_statically_evaluated_positions_to_file = true;
-			}
-
 		}
 		if (depth_max == -1 && movetime == -1)
 		{
