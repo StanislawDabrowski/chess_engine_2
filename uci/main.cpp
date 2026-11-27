@@ -385,10 +385,6 @@ void go_command_function(std::vector<std::string> args)
 					try
 					{
 						movetime = std::stoull(args[i]);
-						if (movetime <= 50)
-							movetime = 1;
-						else
-							movetime -= 50;//subtract 50ms to account for communication overhead
 					}
 					catch (...)
 					{
