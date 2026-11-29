@@ -48,8 +48,6 @@ while True:
 		i += 1
 		continue
 	output_file.write(f"{fen} {info['score'].white().score()}\n")
-	if fen == "1B1K4/8/3p1k2/7P/1R6/8/1r6/3q4 b - -":
-		print(info)
 	if i%1000 == 0 and i!=0:
 		output_file.flush()
 		#print spend time, approximate progress and time left
