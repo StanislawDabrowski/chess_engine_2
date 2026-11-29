@@ -51,12 +51,27 @@ while True:
 		output_file.flush()
 		if i==0:
 			print(f"Elapsed time: 0s, processed 0 fens, last precessed fen: None, average time per fen: None, approximate time left: {int((LAST_FEN - FIRST_FEN + 1)*TIME_TO_EVALUATE_IM_MS/1000)}s", end="\x1b[K\r")
+			print(f"Elapsed time: 0s", end="")
+			print(f", processed 0 fens", end="")
+			print(f", last precessed fen: None", end="")
+			print(f", average time per fen: None ms", end="")
+			if LAST_FEN!=-1:
+				print(f", approximate time left: {int((LAST_FEN - FIRST_FEN + 1)*TIME_TO_EVALUATE_IM_MS/1000)}s", end="")
+			print("\x1b[K\r", end="", flush=True)
+
 		else:
-			#print spend time, approximate progress and time left
+			#print spend time, approximate progress (if possible) and time left
 			#print average time per fen
 			fen_processed = i - FIRST_FEN + 1
 			avg_time_per_fen_in_ms = (time.monotonic() - start_time)/(fen_processed)*1000
-			print(f"Elapsed time: {int((time.monotonic() - start_time))}s, processed {fen_processed} fens, last precessed fen: {i}, average time per fen: {avg_time_per_fen_in_ms:.1f}ms, approximate time left: {int((LAST_FEN - i)*avg_time_per_fen_in_ms/1000.0)}s", end="\x1b[K\r")
+
+			print(f"Elapsed time: {int((time.monotonic() - start_time))}s", end="")
+			print(f", processed {fen_processed} fens", end="")
+			print(f", last precessed fen: {i}", end="")
+			print(f", average time per fen: {avg_time_per_fen_in_ms:.1f}ms", end="")
+			if LAST_FEN!=-1:
+				print(f", approximate time left: {int((LAST_FEN - i)*avg_time_per_fen_in_ms/1000.0)}s", end="")
+			print("\x1b[K\r", end="", flush=True)
 	i += 1
 
 engine.quit()
