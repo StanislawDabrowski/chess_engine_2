@@ -118,10 +118,10 @@ void Board::load_fen(std::string fen)
 	{
 		positions_stack[current_position_idx].en_passant_square = fen[i] - 'a';
 		positions_stack[current_position_idx].en_passant_square += (fen[++i] - '1')*8;
-		i+=2;
 	}
 	else
-		i+=2;
+		positions_stack[current_position_idx].en_passant_square = 0;
+	i+=2;
 	positions_stack[current_position_idx].halfmove_clock = 0;
 	while (fen[i]!=' ')//halfmove count
 	{
